@@ -1,0 +1,101 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem 3rem;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "vibe trackers"
+    "sleep mood";
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.vibe-section {
+  grid-area: vibe;
+}
+
+.trackers-section {
+  grid-area: trackers;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sleep-section {
+  grid-area: sleep;
+}
+
+.mood-section {
+  grid-area: mood;
+}
+
+.route-placeholder {
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid rgba(155, 114, 207, 0.22);
+  box-shadow: var(--shadow-subtle);
+  padding: 2.1rem;
+  text-align: center;
+  animation: routeIn 0.45s ease;
+}
+
+.route-placeholder-emoji {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.route-placeholder h2 {
+  color: var(--text-main);
+  margin-bottom: 0.45rem;
+}
+
+.route-placeholder p {
+  color: var(--text-muted);
+  max-width: 440px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "vibe"
+      "trackers"
+      "mood"
+      "sleep";
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    padding: 1.5rem;
+    overflow-y: visible;
+  }
+}

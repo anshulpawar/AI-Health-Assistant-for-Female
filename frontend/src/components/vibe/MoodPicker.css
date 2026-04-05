@@ -1,0 +1,171 @@
+.vibe-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vibe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(155, 114, 207, 0.18);
+}
+
+.mood-picker {
+  padding: 1.2rem;
+}
+
+.mood-picker h3 {
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+  font-size: 1.12rem;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.mood-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: 138px;
+  padding: 0.8rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  color: #ffffff;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.mood-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(155, 114, 207, 0.2);
+}
+
+.mood-card.selected {
+  transform: scale(1.06);
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 16px 30px rgba(155, 114, 207, 0.28);
+}
+
+.mood-card.selected::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  animation: selectedPulse 1.4s ease-in-out infinite;
+}
+
+.mood-card.unselected {
+  opacity: 0.65;
+  filter: saturate(0.75) grayscale(0.2);
+}
+
+.mood-card.unselected:hover {
+  opacity: 0.9;
+  filter: none;
+}
+
+.mood-emoji {
+  font-size: 2rem;
+  line-height: 1;
+  transform-origin: center;
+}
+
+.mood-card:hover .mood-emoji {
+  animation: emojiBounce 0.7s ease;
+}
+
+.mood-label {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.mood-descriptor {
+  font-size: 0.76rem;
+  font-style: italic;
+  opacity: 0.92;
+}
+
+.mood-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleExpand 0.55s ease-out;
+}
+
+.mood-happy {
+  background: linear-gradient(145deg, #f6d47b, #f7b88c);
+}
+
+.mood-anxious {
+  background: linear-gradient(145deg, #b9b0e9, #9f93dd);
+}
+
+.mood-tired {
+  background: linear-gradient(145deg, #9eb2d4, #7f93be);
+}
+
+.mood-sad {
+  background: linear-gradient(145deg, #c7a4c7, #b585b3);
+}
+
+.mood-pumped {
+  background: linear-gradient(145deg, #f49d8f, #ef6894);
+}
+
+.mood-meh {
+  background: linear-gradient(145deg, #a8c5a0, #93af8f);
+}
+
+@keyframes emojiBounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-4px) rotate(-6deg);
+  }
+  60% {
+    transform: translateY(-2px) rotate(4deg);
+  }
+}
+
+@keyframes selectedPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .mood-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,158 @@
+.daily-quote {
+  padding: 1.2rem;
+  --quote-accent: #a98bd8;
+  --quote-bg: linear-gradient(145deg, rgba(169, 139, 216, 0.14), rgba(255, 255, 255, 0.74));
+  --quote-glow: rgba(169, 139, 216, 0.14);
+}
+
+.daily-quote h3 {
+  color: var(--text-main);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.tone-happy {
+  --quote-accent: #d8b15f;
+  --quote-bg: linear-gradient(145deg, rgba(244, 221, 154, 0.26), rgba(255, 255, 255, 0.78));
+  --quote-glow: rgba(231, 201, 125, 0.2);
+}
+
+.tone-anxious {
+  --quote-accent: #8f7ed5;
+  --quote-bg: linear-gradient(145deg, rgba(177, 167, 230, 0.24), rgba(255, 255, 255, 0.8));
+  --quote-glow: rgba(143, 126, 213, 0.18);
+}
+
+.tone-tired {
+  --quote-accent: #758db7;
+  --quote-bg: linear-gradient(145deg, rgba(154, 171, 201, 0.24), rgba(255, 255, 255, 0.82));
+  --quote-glow: rgba(117, 141, 183, 0.16);
+}
+
+.tone-sad {
+  --quote-accent: #ad7cb0;
+  --quote-bg: linear-gradient(145deg, rgba(199, 164, 199, 0.26), rgba(255, 255, 255, 0.82));
+  --quote-glow: rgba(173, 124, 176, 0.17);
+}
+
+.tone-pumped {
+  --quote-accent: #e87985;
+  --quote-bg: linear-gradient(145deg, rgba(244, 160, 153, 0.26), rgba(255, 255, 255, 0.82));
+  --quote-glow: rgba(232, 121, 133, 0.17);
+}
+
+.tone-meh {
+  --quote-accent: #87aa81;
+  --quote-bg: linear-gradient(145deg, rgba(169, 194, 162, 0.25), rgba(255, 255, 255, 0.82));
+  --quote-glow: rgba(135, 170, 129, 0.16);
+}
+
+.quote-surface {
+  position: relative;
+  border-radius: 18px;
+  background: var(--quote-bg);
+  padding: 1.25rem;
+  min-height: 220px;
+  box-shadow: inset 0 0 24px var(--quote-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.quote-mark {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.8rem;
+  font-size: 5rem;
+  color: var(--quote-accent);
+  opacity: 0.17;
+  line-height: 1;
+}
+
+.quote-fade-content {
+  animation: quoteFade 0.4s ease;
+  max-width: 460px;
+}
+
+.quote-text {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 0.95rem;
+}
+
+.quote-divider {
+  width: 90px;
+  height: 2px;
+  margin: 0 auto 0.5rem;
+  border-radius: 6px;
+  background: var(--quote-accent);
+  opacity: 0.4;
+}
+
+.quote-author {
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.quote-actions {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.new-quote-button {
+  border-radius: 999px;
+  border: 1.5px solid var(--quote-accent);
+  background: transparent;
+  color: var(--quote-accent);
+  padding: 0.5rem 0.88rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.new-quote-button:hover {
+  transform: translateY(-3px) scale(1.03);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+  box-shadow: 0 10px 20px rgba(155, 114, 207, 0.24);
+}
+
+.quote-dot-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.quote-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(155, 114, 207, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.quote-dot.active {
+  transform: scale(1.22);
+  background: var(--quote-accent);
+}
+
+@keyframes quoteFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

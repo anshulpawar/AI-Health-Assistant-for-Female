@@ -1,0 +1,126 @@
+.spotify-card {
+  padding: 1.2rem;
+}
+
+.spotify-header {
+  border-radius: 14px;
+  padding: 0.72rem 0.9rem;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.spotify-header h3 {
+  font-size: 1.02rem;
+}
+
+.tone-happy {
+  background: linear-gradient(135deg, #f6d47b, #f7b88c);
+}
+
+.tone-anxious {
+  background: linear-gradient(135deg, #b9b0e9, #9f93dd);
+}
+
+.tone-tired {
+  background: linear-gradient(135deg, #9eb2d4, #7f93be);
+}
+
+.tone-sad {
+  background: linear-gradient(135deg, #c7a4c7, #b585b3);
+}
+
+.tone-pumped {
+  background: linear-gradient(135deg, #f49d8f, #ef6894);
+}
+
+.tone-meh {
+  background: linear-gradient(135deg, #a8c5a0, #93af8f);
+}
+
+.music-note {
+  font-size: 1.2rem;
+  animation: noteBounce 1.8s ease-in-out infinite;
+}
+
+.spotify-frame-stack {
+  position: relative;
+  min-height: 152px;
+}
+
+.spotify-frame {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(155, 114, 207, 0.16);
+}
+
+.spotify-frame iframe {
+  border: 0;
+  border-radius: 12px;
+}
+
+.frame-out {
+  position: absolute;
+  inset: 0;
+  animation: slideOutLeft 0.42s ease forwards;
+}
+
+.frame-in {
+  animation: slideInRight 0.42s ease;
+}
+
+.frame-idle {
+  animation: spotifyFade 0.25s ease;
+}
+
+.spotify-caption {
+  margin-top: 0.7rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+@keyframes noteBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spotifyFade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

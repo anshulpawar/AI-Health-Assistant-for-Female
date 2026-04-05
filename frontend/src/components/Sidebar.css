@@ -1,0 +1,122 @@
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-subtle);
+  z-index: 10;
+}
+
+.sidebar-header {
+  margin-bottom: 3rem;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.brand-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.nav-item:hover {
+  background-color: var(--nav-hover-bg);
+  color: var(--accent-purple);
+  box-shadow: var(--nav-hover-shadow);
+}
+
+.nav-item.active {
+  color: var(--text-main);
+  background: var(--nav-active-gradient);
+  border-left: 4px solid var(--accent-purple);
+}
+
+.nav-icon {
+  margin-right: 1rem;
+}
+
+.active-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background-color: var(--accent-purple);
+  border-radius: 0 4px 4px 0;
+  transition: all 0.3s ease;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--profile-border);
+  border-radius: 20px;
+  box-shadow: var(--profile-shadow);
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.user-profile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--profile-hover-shadow);
+}
+
+.avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.user-badge {
+  font-size: 0.75rem;
+  color: var(--accent-purple);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,148 @@
+.flow-logger {
+  padding: 1.35rem;
+}
+
+.flow-logger h3 {
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+  font-size: 1.08rem;
+}
+
+.flow-date-label {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+}
+
+.flow-empty-state {
+  margin-bottom: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  background: rgba(244, 167, 185, 0.1);
+  border: 1px dashed rgba(244, 167, 185, 0.4);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+}
+
+.flow-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.flow-option {
+  border-radius: 999px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1.4px dashed rgba(155, 114, 207, 0.45);
+  color: var(--text-main);
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.flow-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.flow-option:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(155, 114, 207, 0.17);
+}
+
+.flow-option.pressed {
+  transform: scale(1.1);
+}
+
+.flow-option.light-tone.selected {
+  background: linear-gradient(145deg, #ffd9e4, #f4a7b9);
+  border-style: solid;
+  box-shadow: 0 10px 22px rgba(244, 167, 185, 0.28);
+}
+
+.flow-option.medium-tone.selected {
+  background: linear-gradient(145deg, #f9b6c7, #ef7f9f);
+  border-style: solid;
+  box-shadow: 0 10px 22px rgba(239, 127, 159, 0.3);
+}
+
+.flow-option.heavy-tone.selected {
+  background: linear-gradient(145deg, #b389c7, #8b5cae);
+  color: #ffffff;
+  border-style: solid;
+  box-shadow: 0 10px 22px rgba(139, 92, 174, 0.32);
+}
+
+.flow-wave-shell {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.flow-wave-shell.inactive {
+  opacity: 0.65;
+}
+
+.flow-wave-svg {
+  width: 100%;
+  display: block;
+  animation: wavePulse 2.2s ease-in-out infinite;
+}
+
+.flow-wave-svg.light {
+  height: 20px;
+}
+
+.flow-wave-svg.medium {
+  height: 28px;
+}
+
+.flow-wave-svg.heavy {
+  height: 38px;
+}
+
+.wave-fill {
+  fill: url(#flowWaveGradient);
+}
+
+.flow-wave-svg .wave-fill {
+  fill: var(--accent-purple);
+  opacity: 0.65;
+}
+
+.flow-wave-svg.medium .wave-fill {
+  opacity: 0.78;
+}
+
+.flow-wave-svg.heavy .wave-fill {
+  opacity: 0.9;
+}
+
+.flow-wave-caption {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 768px) {
+  .flow-options {
+    grid-template-columns: 1fr;
+  }
+}

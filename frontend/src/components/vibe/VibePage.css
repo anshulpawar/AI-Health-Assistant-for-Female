@@ -1,0 +1,303 @@
+.vibe-page {
+  --vibe-wash: rgba(169, 139, 216, 0.1);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-bottom: 6rem;
+  transition: background-color 0.4s ease;
+}
+
+.vibe-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--vibe-wash);
+  border-radius: 24px;
+  opacity: 0.6;
+  transition: background 0.4s ease, opacity 0.4s ease;
+  z-index: -2;
+}
+
+.vibe-page.mood-happy {
+  --vibe-wash: rgba(244, 221, 154, 0.16);
+}
+
+.vibe-page.mood-anxious {
+  --vibe-wash: rgba(180, 172, 235, 0.14);
+}
+
+.vibe-page.mood-tired {
+  --vibe-wash: rgba(149, 165, 196, 0.15);
+}
+
+.vibe-page.mood-sad {
+  --vibe-wash: rgba(201, 165, 197, 0.14);
+}
+
+.vibe-page.mood-pumped {
+  --vibe-wash: rgba(248, 161, 156, 0.13);
+}
+
+.vibe-page.mood-meh {
+  --vibe-wash: rgba(176, 196, 170, 0.16);
+}
+
+.vibe-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  z-index: -1;
+  animation: orbFloat 16s ease-in-out infinite;
+}
+
+.orb-one {
+  width: 280px;
+  height: 280px;
+  background: #f4a7b9;
+  top: 2%;
+  left: -7%;
+}
+
+.orb-two {
+  width: 300px;
+  height: 300px;
+  background: #9b72cf;
+  top: 34%;
+  right: -6%;
+  animation-delay: 2s;
+}
+
+.orb-three {
+  width: 260px;
+  height: 260px;
+  background: #a8c5a0;
+  bottom: 16%;
+  left: 22%;
+  animation-delay: 4s;
+}
+
+.orb-four {
+  width: 220px;
+  height: 220px;
+  background: #f6c59a;
+  bottom: 4%;
+  right: 18%;
+  animation-delay: 6s;
+}
+
+.vibe-page-header h1 {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.vibe-page-header p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.mood-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0.95rem 1.3rem;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: background 0.35s ease;
+}
+
+.mood-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+  transform: translateX(-180%);
+  animation: bannerShimmer 5s linear infinite;
+}
+
+.mood-banner h2,
+.mood-banner p {
+  position: relative;
+  z-index: 1;
+}
+
+.mood-banner h2 {
+  color: #4f446a;
+  font-size: 1.02rem;
+  margin-bottom: 0.18rem;
+}
+
+.mood-banner p {
+  color: #685a86;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.banner-happy {
+  background: linear-gradient(120deg, #fde6a8, #f8cda4);
+}
+
+.banner-anxious {
+  background: linear-gradient(120deg, #d5cff7, #bdb5f1);
+}
+
+.banner-tired {
+  background: linear-gradient(120deg, #b7c4dd, #95a8cc);
+}
+
+.banner-sad {
+  background: linear-gradient(120deg, #d4b7d8, #c7a5c9);
+}
+
+.banner-pumped {
+  background: linear-gradient(120deg, #f7b09a, #f48aac);
+}
+
+.banner-meh {
+  background: linear-gradient(120deg, #c0d2ba, #adc3aa);
+}
+
+.vibe-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.2rem;
+}
+
+.vibe-grid-left,
+.vibe-grid-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.vibe-log-fab {
+  position: fixed;
+  right: 1.9rem;
+  bottom: 1.8rem;
+  border-radius: 999px;
+  border: none;
+  padding: 0.8rem 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+  box-shadow: var(--fab-shadow);
+  z-index: 120;
+  animation: fabBounce 2.8s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vibe-log-fab:hover {
+  transform: translateY(-3px) scale(1.03) rotate(-2deg);
+  box-shadow: 0 14px 32px rgba(155, 114, 207, 0.25);
+}
+
+.fade-slide-up {
+  opacity: 0;
+  animation: fadeSlideUp 0.52s ease forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.delay-3 {
+  animation-delay: 0.3s;
+}
+
+.delay-4 {
+  animation-delay: 0.4s;
+}
+
+.fade-slide-down {
+  animation: fadeSlideDown 0.42s ease;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerShimmer {
+  from {
+    transform: translateX(-180%);
+  }
+  to {
+    transform: translateX(450%);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(12px, -10px);
+  }
+}
+
+@keyframes fabBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .vibe-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vibe-log-fab {
+    right: 1.2rem;
+    bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .vibe-page {
+    gap: 1rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .mood-banner {
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --app-bg: linear-gradient(160deg, #fffaf2 0%, #f4efff 42%, #edf5ff 100%);
+  --sidebar-bg: #f8f2ff;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --text-main: #4f446a;
+  --text-muted: #8a7aa7;
+
+  --accent-purple: #9b72cf;
+  --accent-pink: #f09cbf;
+  --accent-green: #7bb89f;
+  --accent-peach: #f6d9a8;
+
+  --shadow-subtle: 0 10px 24px rgba(118, 89, 169, 0.14);
+  --fab-shadow: 0 12px 30px rgba(118, 89, 169, 0.28);
+
+  --nav-hover-bg: rgba(155, 114, 207, 0.12);
+  --nav-hover-shadow: 0 8px 20px rgba(155, 114, 207, 0.14);
+  --nav-active-gradient: linear-gradient(135deg, rgba(155, 114, 207, 0.24), rgba(240, 156, 191, 0.25));
+
+  --profile-border: rgba(155, 114, 207, 0.22);
+  --profile-shadow: 0 8px 18px rgba(155, 114, 207, 0.12);
+  --profile-hover-shadow: 0 12px 24px rgba(155, 114, 207, 0.2);
+
+  --theme-toggle-bg: rgba(255, 255, 255, 0.84);
+  --theme-toggle-text: #5c4f79;
+  --theme-toggle-border: rgba(155, 114, 207, 0.25);
+  --theme-toggle-shadow: 0 8px 20px rgba(155, 114, 207, 0.14);
+
+  --header-badge-shadow: 0 8px 20px rgba(155, 114, 207, 0.14);
+  --header-badge-border: rgba(155, 114, 207, 0.2);
+
+  --tip-lav-bg: #efe8ff;
+  --tip-lav-fg: #7f62bd;
+  --tip-butter-bg: #fff3cc;
+  --tip-butter-fg: #b68524;
+
+  --vibe-card-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(239, 230, 255, 0.84));
+  --vibe-card-shadow: 0 16px 34px rgba(155, 114, 207, 0.17);
+  --vibe-card-border: rgba(155, 114, 207, 0.18);
+  --vibe-blob-gradient: radial-gradient(circle at 25% 20%, rgba(240, 156, 191, 0.42), rgba(155, 114, 207, 0.18));
+  --vibe-footer-border: rgba(155, 114, 207, 0.2);
+  --lotus-bg: #f7effe;
+
+  --chart-track: rgba(155, 114, 207, 0.2);
+  --chart-fill: rgba(155, 114, 207, 0.3);
+
+  --pill-border: rgba(155, 114, 207, 0.3);
+  --pill-selected-shadow: 0 8px 20px rgba(155, 114, 207, 0.22);
+  --primary-btn-shadow: 0 12px 24px rgba(155, 114, 207, 0.26);
+
+  --water-icon: #6eb9d8;
+  --water-icon-fill: rgba(110, 185, 216, 0.25);
+  --water-ring-track: rgba(110, 185, 216, 0.2);
+  --water-gradient-start: #6eb9d8;
+  --water-gradient-end: #9b72cf;
+
+  --moon-fill: rgba(155, 114, 207, 0.2);
+  --sun-color: #efb95f;
+}
+
+[data-theme='dark'] {
+  --app-bg: linear-gradient(160deg, #241b35 0%, #1f1a30 42%, #1a2231 100%);
+  --sidebar-bg: #251d38;
+  --card-bg: rgba(53, 43, 80, 0.9);
+  --text-main: #f1e9ff;
+  --text-muted: #c5b7df;
+
+  --accent-purple: #caacff;
+  --accent-pink: #ffb5d3;
+  --accent-green: #8bd6b5;
+  --accent-peach: #ffdca1;
+
+  --shadow-subtle: 0 12px 28px rgba(0, 0, 0, 0.35);
+  --fab-shadow: 0 14px 32px rgba(45, 27, 79, 0.5);
+
+  --nav-hover-bg: rgba(202, 172, 255, 0.14);
+  --nav-hover-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  --nav-active-gradient: linear-gradient(135deg, rgba(202, 172, 255, 0.28), rgba(255, 181, 211, 0.24));
+
+  --profile-border: rgba(202, 172, 255, 0.2);
+  --profile-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+  --profile-hover-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
+
+  --theme-toggle-bg: rgba(66, 53, 97, 0.92);
+  --theme-toggle-text: #eee6ff;
+  --theme-toggle-border: rgba(202, 172, 255, 0.24);
+  --theme-toggle-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+  --header-badge-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  --header-badge-border: rgba(202, 172, 255, 0.2);
+
+  --tip-lav-bg: #413258;
+  --tip-lav-fg: #d3bfff;
+  --tip-butter-bg: #5a482b;
+  --tip-butter-fg: #ffd98e;
+
+  --vibe-card-gradient: linear-gradient(145deg, rgba(66, 53, 96, 0.95), rgba(47, 39, 70, 0.95));
+  --vibe-card-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
+  --vibe-card-border: rgba(202, 172, 255, 0.18);
+  --vibe-blob-gradient: radial-gradient(circle at 25% 20%, rgba(255, 181, 211, 0.32), rgba(202, 172, 255, 0.2));
+  --vibe-footer-border: rgba(202, 172, 255, 0.2);
+  --lotus-bg: #4d3d71;
+
+  --chart-track: rgba(202, 172, 255, 0.2);
+  --chart-fill: rgba(255, 181, 211, 0.32);
+
+  --pill-border: rgba(202, 172, 255, 0.34);
+  --pill-selected-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+  --primary-btn-shadow: 0 12px 24px rgba(0, 0, 0, 0.36);
+
+  --water-icon: #8ad8f2;
+  --water-icon-fill: rgba(138, 216, 242, 0.25);
+  --water-ring-track: rgba(138, 216, 242, 0.2);
+  --water-gradient-start: #8ad8f2;
+  --water-gradient-end: #caacff;
+
+  --moon-fill: rgba(202, 172, 255, 0.22);
+  --sun-color: #ffd37a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  color: var(--text-main);
+  background: var(--app-bg);
+  transition: background 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.float-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.float-hover:hover {
+  transform: translateY(-2px);
+}
